@@ -1,4 +1,5 @@
 const currentScore = localStorage.getItem('score');
+let isAutoPlay = false;
 
 const score = (currentScore) ? JSON.parse(currentScore) : {
   wins: 0,
@@ -49,15 +50,32 @@ function getComputerChoice(){
    }
 }
 
+let intervalId;
+
+function autoPlay(){
+    if(!isAutoPlay){
+        isAutoPlay = true;
+        document.querySelector(".autoplay-button").innerHTML = "Stop";
+        intervalId =  setInterval(()=>{
+            const userChoice = getComputerChoice();
+            playGame(userChoice);
+        },1000)
+    }
+    else{
+       isAutoPlay = false;
+       document.querySelector(".autoplay-button").innerHTML = "Auto Play";
+       clearInterval(intervalId);
+    }
+}
+
 function resetScore() {
     score.wins = 0;
     score.losses = 0;
+    score.Ties = 0;
 }
 
 function resetGame() {
     resetScore();
-    document.querySelector(".result").innerHTML = "";
-    document.querySelector(".result-insight").innerHTML = "";
     document.querySelector(".score").innerHTML = "Wins: " + score.wins + ",  Losses: " + score.losses + ",  Ties: " + score.Ties + ".";
     localStorage.removeItem('score');
 }
