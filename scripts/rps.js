@@ -9,6 +9,26 @@ const score = (currentScore) ? JSON.parse(currentScore) : {
 
 document.querySelector(".score").innerHTML = "Wins: " + score.wins + ",  Losses: " + score.losses + ",  Ties: " + score.Ties + ".";
 
+document.querySelector(".js-rock-button").addEventListener("click", ()=>{
+    playGame("rock");
+} );
+
+document.querySelector(".js-paper-button").addEventListener("click", ()=>{
+    playGame("paper");
+} );
+
+document.querySelector(".js-scissors-button").addEventListener("click", ()=>{
+    playGame("scissors");
+} );
+
+document.querySelector(".autoplay-button").addEventListener("click", ()=>{
+    autoPlay();
+});
+
+document.querySelector(".reset-button").addEventListener("click", ()=>{
+    resetGame();
+});
+
 function playGame(userChoice){
     const computerChoice = getComputerChoice();
 
